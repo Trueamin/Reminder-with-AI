@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}ویرایش {{ topic.name }} - یادآور شخصی{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <h2>✏️ ویرایش موضوع</h2>
+        <form method="POST" class="standard-form">
+            <div class="form-group">
+                <label for="name">نام موضوع *</label>
+                <input type="text" id="name" name="name" required 
+                       value="{{ topic.name }}">
+            </div>
+            <div class="form-group">
+                <label for="description">توضیحات</label>
+                <textarea id="description" name="description" rows="3">{{ topic.description or '' }}</textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="icon">آیکون</label>
+                    <select id="icon" name="icon">
+                        <option value="📌" {% if topic.icon == '📌' %}selected{% endif %}>📌 پین</option>
+                        <option value="📚" {% if topic.icon == '📚' %}selected{% endif %}>📚 کتاب</option>
+                        <option value="💊" {% if topic.icon == '💊' %}selected{% endif %}>💊 دارو</option>
+                        <option value="🍽️" {% if topic.icon == '🍽️' %}selected{% endif %}>🍽️ غذا</option>
+                        <option value="💰" {% if topic.icon == '💰' %}selected{% endif %}>💰 مالی</option>
+                        <option value="🏋️" {% if topic.icon == '🏋️' %}selected{% endif %}>🏋️ ورزش</option>
+                        <option value="🎯" {% if topic.icon == '🎯' %}selected{% endif %}>🎯 هدف</option>
+                        <option value="💼" {% if topic.icon == '💼' %}selected{% endif %}>💼 کار</option>
+                        <option value="🏠" {% if topic.icon == '🏠' %}selected{% endif %}>🏠 خانه</option>
+                        <option value="❤️" {% if topic.icon == '❤️' %}selected{% endif %}>❤️ شخصی</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="color">رنگ</label>
+                    <input type="color" id="color" name="color" value="{{ topic.color }}">
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
+                <a href="{{ url_for('topics.view_topic', topic_id=topic.id) }}" class="btn btn-secondary">انصراف</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

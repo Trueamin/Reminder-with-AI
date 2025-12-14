@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}پیشنهادات هوشمند - یادآور شخصی{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🤖 پیشنهادات هوشمند</h1>
+    <form action="{{ url_for('ai.analyze') }}" method="POST" class="inline-form">
+        <button type="submit" class="btn btn-primary">تحلیل جدید</button>
+    </form>
+</div>
+
+<div class="ai-info-box">
+    <p>
+        <strong>چگونه کار می‌کند؟</strong>
+        هوش مصنوعی یادآورهای شما را تحلیل می‌کند و بر اساس الگوهای رفتاری، پیشنهاداتی برای بهبود مدیریت زمان ارائه می‌دهد.
+    </p>
+</div>
+
+{% if suggestions %}
+    <div class="suggestions-grid">
+        {% for suggestion in suggestions %}
+            <div class="suggestion-card">
+                <div class="suggestion-header">
+                    <span class="suggestion-type-badge">{{ suggestion.suggestion_type }}</span>
+                    <span class="suggestion-date">{{ suggestion.created_at.strftime('%Y/%m/%d') }}</span>
+                </div>
+                <h3>{{ suggestion.title }}</h3>
+                <p>{{ suggestion.description }}</p>
+                {% if suggestion.suggested_action %}
+                    <div class="suggestion-action">
+                        <strong>اقدام پیشنهادی:</strong> {{ suggestion.suggested_action }}
+                    </div>
+                {% endif %}
+                <div class="suggestion-buttons">
+                    <form action="{{ url_for('ai.accept_suggestion', suggestion_id=suggestion.id) }}" method="POST" class="inline-form">
+                        <button type="submit" class="btn btn-success">✓ پذیرش</button>
+                    </form>
+                    <form action="{{ url_for('ai.reject_suggestion', suggestion_id=suggestion.id) }}" method="POST" class="inline-form">
+                        <button type="submit" class="btn btn-danger">✗ رد</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state-large">
+        <span class="empty-icon">🤖</span>
+        <h2>پیشنهادی موجود نیست</h2>
+        <p>روی دکمه "تحلیل جدید" کلیک کنید تا هوش مصنوعی یادآورهای شما را تحلیل کند.</p>
+        <form action="{{ url_for('ai.analyze') }}" method="POST">
+            <button type="submit" class="btn btn-primary btn-lg">دریافت پیشنهادات</button>
+        </form>
+    </div>
+{% endif %}
+{% endblock %}

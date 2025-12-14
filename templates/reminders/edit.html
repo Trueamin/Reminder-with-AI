@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}ویرایش {{ reminder.title }} - یادآور شخصی{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <h2>✏️ ویرایش یادآور</h2>
+        <form method="POST" class="standard-form">
+            <div class="form-group">
+                <label for="topic_id">موضوع *</label>
+                <select id="topic_id" name="topic_id" required>
+                    {% for topic in topics %}
+                        <option value="{{ topic.id }}" {% if reminder.topic_id == topic.id %}selected{% endif %}>
+                            {{ topic.icon }} {{ topic.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="title">عنوان یادآور *</label>
+                <input type="text" id="title" name="title" required 
+                       value="{{ reminder.title }}">
+            </div>
+            <div class="form-group">
+                <label for="description">توضیحات</label>
+                <textarea id="description" name="description" rows="3">{{ reminder.description or '' }}</textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="date">تاریخ *</label>
+                    <input type="date" id="date" name="date" required
+                           value="{{ reminder.reminder_datetime.strftime('%Y-%m-%d') }}">
+                </div>
+                <div class="form-group">
+                    <label for="time">زمان *</label>
+                    <input type="time" id="time" name="time" required
+                           value="{{ reminder.reminder_datetime.strftime('%H:%M') }}">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="notify_before">یادآوری چند دقیقه قبل؟</label>
+                <select id="notify_before" name="notify_before">
+                    <option value="5" {% if reminder.notify_before == 5 %}selected{% endif %}>۵ دقیقه قبل</option>
+                    <option value="10" {% if reminder.notify_before == 10 %}selected{% endif %}>۱۰ دقیقه قبل</option>
+                    <option value="15" {% if reminder.notify_before == 15 %}selected{% endif %}>۱۵ دقیقه قبل</option>
+                    <option value="30" {% if reminder.notify_before == 30 %}selected{% endif %}>۳۰ دقیقه قبل</option>
+                    <option value="60" {% if reminder.notify_before == 60 %}selected{% endif %}>۱ ساعت قبل</option>
+                    <option value="120" {% if reminder.notify_before == 120 %}selected{% endif %}>۲ ساعت قبل</option>
+                    <option value="1440" {% if reminder.notify_before == 1440 %}selected{% endif %}>۱ روز قبل</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
+                <a href="{{ url_for('reminders.view_reminder', reminder_id=reminder.id) }}" class="btn btn-secondary">انصراف</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

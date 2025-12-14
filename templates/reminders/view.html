@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}{{ reminder.title }} - یادآور شخصی{% endblock %}
+
+{% block content %}
+<div class="reminder-view">
+    <div class="reminder-header">
+        <div class="reminder-info">
+            <span class="reminder-topic-badge" style="background-color: {{ reminder.topic.color }}20; color: {{ reminder.topic.color }}">
+                {{ reminder.topic.icon }} {{ reminder.topic.name }}
+            </span>
+            <h1>{{ reminder.title }}</h1>
+            {% if reminder.is_completed %}
+                <span class="status-badge completed">تکمیل شده ✅</span>
+            {% else %}
+                <span class="status-badge pending">در انتظار ⏳</span>
+            {% endif %}
+        </div>
+        <div class="reminder-actions">
+            <form action="{{ url_for('reminders.complete_reminder', reminder_id=reminder.id) }}" method="POST" class="inline-form">
+                <button type="submit" class="btn btn-{% if reminder.is_completed %}secondary{% else %}success{% endif %}">
+                    {% if reminder.is_completed %}برگرداندن{% else %}علامت‌گذاری به عنوان انجام شده{% endif %}
+                </button>
+            </form>
+            <a href="{{ url_for('reminders.edit_reminder', reminder_id=reminder.id) }}" class="btn btn-secondary">ویرایش</a>
+            <form action="{{ url_for('reminders.delete_reminder', reminder_id=reminder.id) }}" method="POST" class="inline-form"
+                  onsubmit="return confirm('آیا از حذف این یادآور مطمئن هستید؟')">
+                <button type="submit" class="btn btn-danger">حذف</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="reminder-details">
+        <div class="detail-card">
+            <h3>📅 تاریخ و زمان</h3>
+            <p class="detail-value">{{ reminder.reminder_datetime.strftime('%Y/%m/%d - %H:%M') }}</p>
+        </div>
+        <div class="detail-card">
+            <h3>🔔 یادآوری قبل از</h3>
+            <p class="detail-value">{{ reminder.notify_before }} دقیقه</p>
+        </div>
+        <div class="detail-card">
+            <h3>📝 ایجاد شده در</h3>
+            <p class="detail-value">{{ reminder.created_at.strftime('%Y/%m/%d - %H:%M') }}</p>
+        </div>
+    </div>
+
+    {% if reminder.description %}
+        <div class="reminder-description">
+            <h3>توضیحات</h3>
+            <p>{{ reminder.description }}</p>
+        </div>
+    {% endif %}
+
+    <div class="back-link">
+        <a href="{{ url_for('topics.view_topic', topic_id=reminder.topic_id) }}" class="btn btn-secondary">
+            ← بازگشت به {{ reminder.topic.name }}
+        </a>
+    </div>
+</div>
+{% endblock %}

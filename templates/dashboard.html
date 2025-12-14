@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}داشبورد - یادآور شخصی{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <h1>سلام، {{ current_user.full_name }}! 👋</h1>
+        <p>به داشبورد یادآور شخصی خوش آمدید</p>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h3>📁 موضوعات شما</h3>
+                <a href="{{ url_for('topics.create_topic') }}" class="btn btn-sm btn-primary">+ موضوع جدید</a>
+            </div>
+            <div class="card-content">
+                {% if topics %}
+                    <div class="topics-list">
+                        {% for topic in topics %}
+                            <a href="{{ url_for('topics.view_topic', topic_id=topic.id) }}" class="topic-item" style="border-right-color: {{ topic.color }}">
+                                <span class="topic-icon">{{ topic.icon }}</span>
+                                <span class="topic-name">{{ topic.name }}</span>
+                                <span class="topic-count">{{ topic.reminders|length }} یادآور</span>
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <p>هنوز موضوعی ایجاد نکرده‌اید.</p>
+                        <a href="{{ url_for('topics.create_topic') }}" class="btn btn-primary">ایجاد موضوع</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h3>⏰ یادآورهای آینده</h3>
+                <a href="{{ url_for('reminders.create_reminder') }}" class="btn btn-sm btn-primary">+ یادآور جدید</a>
+            </div>
+            <div class="card-content">
+                {% if upcoming_reminders %}
+                    <div class="reminders-list">
+                        {% for reminder in upcoming_reminders %}
+                            <div class="reminder-item {% if reminder.is_completed %}completed{% endif %}">
+                                <div class="reminder-info">
+                                    <span class="reminder-topic" style="background-color: {{ reminder.topic.color }}20; color: {{ reminder.topic.color }}">
+                                        {{ reminder.topic.icon }} {{ reminder.topic.name }}
+                                    </span>
+                                    <h4>{{ reminder.title }}</h4>
+                                    <span class="reminder-time">{{ reminder.reminder_datetime.strftime('%Y/%m/%d - %H:%M') }}</span>
+                                </div>
+                                <div class="reminder-actions">
+                                    <form action="{{ url_for('reminders.complete_reminder', reminder_id=reminder.id) }}" method="POST" class="inline-form">
+                                        <button type="submit" class="btn btn-icon" title="{% if reminder.is_completed %}برگرداندن{% else %}تکمیل{% endif %}">
+                                            {% if reminder.is_completed %}↩️{% else %}✅{% endif %}
+                                        </button>
+                                    </form>
+                                    <a href="{{ url_for('reminders.edit_reminder', reminder_id=reminder.id) }}" class="btn btn-icon" title="ویرایش">✏️</a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <p>یادآوری در انتظار ندارید.</p>
+                        {% if topics %}
+                            <a href="{{ url_for('reminders.create_reminder') }}" class="btn btn-primary">ایجاد یادآور</a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="dashboard-card suggestions-card">
+            <div class="card-header">
+                <h3>🤖 پیشنهادات هوشمند</h3>
+                <form action="{{ url_for('ai.analyze') }}" method="POST" class="inline-form">
+                    <button type="submit" class="btn btn-sm btn-secondary">تحلیل جدید</button>
+                </form>
+            </div>
+            <div class="card-content">
+                {% if suggestions %}
+                    <div class="suggestions-list">
+                        {% for suggestion in suggestions %}
+                            <div class="suggestion-item">
+                                <span class="suggestion-type">{{ suggestion.suggestion_type }}</span>
+                                <h4>{{ suggestion.title }}</h4>
+                                <p>{{ suggestion.description }}</p>
+                                <div class="suggestion-actions">
+                                    <form action="{{ url_for('ai.accept_suggestion', suggestion_id=suggestion.id) }}" method="POST" class="inline-form">
+                                        <button type="submit" class="btn btn-sm btn-success">پذیرش</button>
+                                    </form>
+                                    <form action="{{ url_for('ai.reject_suggestion', suggestion_id=suggestion.id) }}" method="POST" class="inline-form">
+                                        <button type="submit" class="btn btn-sm btn-danger">رد</button>
+                                    </form>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <p>پیشنهادی موجود نیست.</p>
+                        <form action="{{ url_for('ai.analyze') }}" method="POST">
+                            <button type="submit" class="btn btn-primary">دریافت پیشنهادات</button>
+                        </form>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

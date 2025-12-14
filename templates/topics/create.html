@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}ایجاد موضوع - یادآور شخصی{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <h2>📁 ایجاد موضوع جدید</h2>
+        <form method="POST" class="standard-form">
+            <div class="form-group">
+                <label for="name">نام موضوع *</label>
+                <input type="text" id="name" name="name" required 
+                       placeholder="مثال: درس، دارو، غذا">
+            </div>
+            <div class="form-group">
+                <label for="description">توضیحات</label>
+                <textarea id="description" name="description" rows="3"
+                          placeholder="توضیحات اختیاری درباره این موضوع"></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="icon">آیکون</label>
+                    <select id="icon" name="icon">
+                        <option value="📌">📌 پین</option>
+                        <option value="📚">📚 کتاب</option>
+                        <option value="💊">💊 دارو</option>
+                        <option value="🍽️">🍽️ غذا</option>
+                        <option value="💰">💰 مالی</option>
+                        <option value="🏋️">🏋️ ورزش</option>
+                        <option value="🎯">🎯 هدف</option>
+                        <option value="💼">💼 کار</option>
+                        <option value="🏠">🏠 خانه</option>
+                        <option value="❤️">❤️ شخصی</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="color">رنگ</label>
+                    <input type="color" id="color" name="color" value="#3498db">
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">ایجاد موضوع</button>
+                <a href="{{ url_for('topics.list_topics') }}" class="btn btn-secondary">انصراف</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

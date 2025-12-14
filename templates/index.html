@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}یادآور شخصی - صفحه اصلی{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-content">
+        <h1>🔔 یادآور شخصی</h1>
+        <p class="hero-subtitle">مدیریت هوشمند یادآورها با پشتیبانی هوش مصنوعی</p>
+        <div class="hero-features">
+            <div class="feature">
+                <span class="feature-icon">📁</span>
+                <h3>موضوعات سفارشی</h3>
+                <p>یادآورها را بر اساس موضوعات مختلف دسته‌بندی کنید</p>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">⏰</span>
+                <h3>یادآوری به موقع</h3>
+                <p>قبل از هر رویداد، اعلان دریافت کنید</p>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">🤖</span>
+                <h3>پیشنهادات هوشمند</h3>
+                <p>هوش مصنوعی بهترین زمان‌ها را پیشنهاد می‌دهد</p>
+            </div>
+        </div>
+        <div class="hero-actions">
+            <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">شروع کنید</a>
+            <a href="{{ url_for('auth.login') }}" class="btn btn-secondary btn-lg">ورود به حساب</a>
+        </div>
+    </div>
+</div>
+
+<section class="examples-section">
+    <h2>مثال‌های کاربردی</h2>
+    <div class="examples-grid">
+        <div class="example-card">
+            <span class="example-icon">📚</span>
+            <h4>درس</h4>
+            <p>برنامه هفتگی کلاس‌ها و تاریخ امتحان‌ها</p>
+        </div>
+        <div class="example-card">
+            <span class="example-icon">💊</span>
+            <h4>دارو</h4>
+            <p>یادآوری مصرف دارو در زمان‌های مشخص</p>
+        </div>
+        <div class="example-card">
+            <span class="example-icon">🍽️</span>
+            <h4>غذا</h4>
+            <p>یادآوری وعده‌های غذایی و رژیم</p>
+        </div>
+        <div class="example-card">
+            <span class="example-icon">💰</span>
+            <h4>درآمد</h4>
+            <p>یادآوری پرداخت‌ها و قبض‌ها</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}موضوعات - یادآور شخصی{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📁 موضوعات شما</h1>
+    <a href="{{ url_for('topics.create_topic') }}" class="btn btn-primary">+ موضوع جدید</a>
+</div>
+
+{% if topics %}
+    <div class="topics-grid">
+        {% for topic in topics %}
+            <div class="topic-card" style="border-top-color: {{ topic.color }}">
+                <div class="topic-card-header">
+                    <span class="topic-icon-large">{{ topic.icon }}</span>
+                    <h3>{{ topic.name }}</h3>
+                </div>
+                {% if topic.description %}
+                    <p class="topic-description">{{ topic.description }}</p>
+                {% endif %}
+                <div class="topic-stats">
+                    <span>{{ topic.reminders|length }} یادآور</span>
+                </div>
+                <div class="topic-card-actions">
+                    <a href="{{ url_for('topics.view_topic', topic_id=topic.id) }}" class="btn btn-primary">مشاهده</a>
+                    <a href="{{ url_for('topics.edit_topic', topic_id=topic.id) }}" class="btn btn-secondary">ویرایش</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state-large">
+        <span class="empty-icon">📁</span>
+        <h2>هنوز موضوعی ایجاد نکرده‌اید</h2>
+        <p>موضوعات به شما کمک می‌کنند یادآورهایتان را دسته‌بندی کنید.</p>
+        <a href="{{ url_for('topics.create_topic') }}" class="btn btn-primary btn-lg">ایجاد اولین موضوع</a>
+    </div>
+{% endif %}
+{% endblock %}

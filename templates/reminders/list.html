@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}یادآورها - یادآور شخصی{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>⏰ همه یادآورها</h1>
+    <a href="{{ url_for('reminders.create_reminder') }}" class="btn btn-primary">+ یادآور جدید</a>
+</div>
+
+{% if reminders %}
+    <div class="reminders-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>وضعیت</th>
+                    <th>موضوع</th>
+                    <th>عنوان</th>
+                    <th>تاریخ و زمان</th>
+                    <th>یادآوری قبل از</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reminder in reminders %}
+                    <tr class="{% if reminder.is_completed %}completed{% endif %}">
+                        <td>
+                            <form action="{{ url_for('reminders.complete_reminder', reminder_id=reminder.id) }}" method="POST" class="inline-form">
+                                <button type="submit" class="btn btn-icon">
+                                    {% if reminder.is_completed %}✅{% else %}⬜{% endif %}
+                                </button>
+                            </form>
+                        </td>
+                        <td>
+                            <span class="reminder-topic-badge" style="background-color: {{ reminder.topic.color }}20; color: {{ reminder.topic.color }}">
+                                {{ reminder.topic.icon }} {{ reminder.topic.name }}
+                            </span>
+                        </td>
+                        <td>
+                            <strong>{{ reminder.title }}</strong>
+                            {% if reminder.description %}
+                                <br><small>{{ reminder.description[:50] }}{% if reminder.description|length > 50 %}...{% endif %}</small>
+                            {% endif %}
+                        </td>
+                        <td>{{ reminder.reminder_datetime.strftime('%Y/%m/%d - %H:%M') }}</td>
+                        <td>{{ reminder.notify_before }} دقیقه</td>
+                        <td>
+                            <a href="{{ url_for('reminders.view_reminder', reminder_id=reminder.id) }}" class="btn btn-sm btn-icon" title="مشاهده">👁️</a>
+                            <a href="{{ url_for('reminders.edit_reminder', reminder_id=reminder.id) }}" class="btn btn-sm btn-icon" title="ویرایش">✏️</a>
+                            <form action="{{ url_for('reminders.delete_reminder', reminder_id=reminder.id) }}" method="POST" class="inline-form"
+                                  onsubmit="return confirm('آیا از حذف این یادآور مطمئن هستید؟')">
+                                <button type="submit" class="btn btn-sm btn-icon" title="حذف">🗑️</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="empty-state-large">
+        <span class="empty-icon">⏰</span>
+        <h2>هنوز یادآوری ندارید</h2>
+        <p>یادآورها به شما کمک می‌کنند هیچ چیز مهمی را فراموش نکنید.</p>
+        <a href="{{ url_for('reminders.create_reminder') }}" class="btn btn-primary btn-lg">ایجاد اولین یادآور</a>
+    </div>
+{% endif %}
+{% endblock %}

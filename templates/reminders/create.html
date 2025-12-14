@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}ایجاد یادآور - یادآور شخصی{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <h2>⏰ ایجاد یادآور جدید</h2>
+        <form method="POST" class="standard-form">
+            <div class="form-group">
+                <label for="topic_id">موضوع *</label>
+                <select id="topic_id" name="topic_id" required>
+                    <option value="">انتخاب موضوع...</option>
+                    {% for topic in topics %}
+                        <option value="{{ topic.id }}" {% if selected_topic_id == topic.id %}selected{% endif %}>
+                            {{ topic.icon }} {{ topic.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="title">عنوان یادآور *</label>
+                <input type="text" id="title" name="title" required 
+                       placeholder="مثال: امتحان ریاضی، مصرف دارو">
+            </div>
+            <div class="form-group">
+                <label for="description">توضیحات</label>
+                <textarea id="description" name="description" rows="3"
+                          placeholder="توضیحات اختیاری"></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="date">تاریخ *</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="time">زمان *</label>
+                    <input type="time" id="time" name="time" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="notify_before">یادآوری چند دقیقه قبل؟</label>
+                <select id="notify_before" name="notify_before">
+                    <option value="5">۵ دقیقه قبل</option>
+                    <option value="10" selected>۱۰ دقیقه قبل</option>
+                    <option value="15">۱۵ دقیقه قبل</option>
+                    <option value="30">۳۰ دقیقه قبل</option>
+                    <option value="60">۱ ساعت قبل</option>
+                    <option value="120">۲ ساعت قبل</option>
+                    <option value="1440">۱ روز قبل</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">ایجاد یادآور</button>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">انصراف</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}ورود - یادآور شخصی{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>ورود به حساب کاربری</h2>
+        <form method="POST" class="auth-form">
+            <div class="form-group">
+                <label for="identifier">ایمیل یا شماره تلفن</label>
+                <input type="text" id="identifier" name="identifier" required 
+                       placeholder="example@email.com یا +989123456789">
+            </div>
+            <div class="form-group">
+                <label for="password">رمز عبور</label>
+                <input type="password" id="password" name="password" required 
+                       placeholder="رمز عبور خود را وارد کنید">
+            </div>
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="remember" name="remember">
+                <label for="remember">مرا به خاطر بسپار</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">ورود</button>
+        </form>
+        <p class="auth-footer">
+            حساب کاربری ندارید؟ <a href="{{ url_for('auth.register') }}">ثبت‌نام کنید</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
